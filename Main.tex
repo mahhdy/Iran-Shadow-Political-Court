@@ -1240,262 +1240,63 @@
 % ////////////////////////////////////////////////////////////
 %  فصل ۴: دغدغه‌های سازماندهی و تکثر دیدگاهی
 % ////////////////////////////////////////////////////////////
-	\chapter{دغدغه‌های سازماندهی و تکثر دیدگاهی}\label{chap:org}
+	\chapter{دغدغه‌های سازماندهی و مدیریت تکثر دیدگاه‌ها}\label{chap:org}
 	
-	\section{ساختار پیشنهادی نهاد}
+	بر اساس طرح‌های مختلفی که در پیوست‌های این سند ارائه و تحلیل شده‌اند، ساختار سازمانی پیشنهادی حاضر، به دلایل بیان‌شده، به‌عنوان گزینه‌ی برگزیده انتخاب شده است. این ساختار بر مبنای یک پرسش محوری ارزیابی شده است: آیا مأموریت‌های حقوقی و سیاسی را می‌توان در قالب یک نهاد واحد سامان داد، یا باید به سمت تأسیس دو نهاد مستقل حرکت کرد؟
 	
-	ساختار نهاد باید هم‌زمان \keyword{چابک} و \keyword{موجه} باشد.
-	پیشنهاد زیر مبتنی بر مطالعه‌ی تطبیقی نهادهای مشابه
-	(فصل \ref{chap:cases}) طراحی شده است.
+	\section{تحلیل ساختاری: یک نهاد با دو بازو یا دو نهاد مستقل؟}
 	
-		% ── نمودار ساختار سازمانی — اصلاح‌شده ──
-
-\begin{figure}[H]
-	\centering
-	\begin{tikzpicture}[
-		% ← FIX: فاصله‌ی عمودی و افقی کاهش یافت
-		node distance=1.6cm and 2cm,
-		box/.style={
-			rectangle, rounded corners=3pt, draw=cPrimary, thick,
-			fill=cLight,
-			text width=4.5cm,           % ← کمی باریک‌تر
-			minimum height=1.2cm,
-			align=center, font=\small
-		},
-		smallbox/.style={
-			rectangle, rounded corners=2pt, draw=cGray,
-			fill=white,
-			text width=3.2cm,           % ← کمی باریک‌تر
-			minimum height=0.9cm,
-			align=center, font=\footnotesize
-		},
-		arrow/.style={-{Stealth}, thick, cPrimary}
-		]
-		
-		% ── سطح ۱: شورای ناظران ──
-		\node[box, fill=cGold!10, draw=cGold] (supervisory)
-		{{\rl{\textbf{شورای ناظران بیرونی}}}\\[2pt]
-			{\footnotesize\rl{(۵ تا ۷ نفر — اکثراً غیرایرانی)}}};
-		
-		% ── سطح ۲: هیئت عالی ──
-		\node[box, below=of supervisory] (high)
-		{{\rl{\textbf{هیئت عالی داوران}}}\\[2pt]
-			{\footnotesize\rl{(۹ تا ۱۵ نفر — ایرانی و غیرایرانی)}}};
-		
-		% ── سطح ۳: شعبات تخصصی ──
-		% ← FIX: فاصله‌ی افقی از 1.5cm به 0.8cm کاهش یافت
-		\node[smallbox, below left=1.8cm and 0.8cm of high] (branch1)
-		{{\rl{شعبه‌ی مستندسازی}}\\{\rl{جرایم}}};
-		\node[smallbox, below=1.8cm of high] (branch2)
-		{{\rl{شعبه‌ی داوری}}\\{\rl{تصمیم‌های سیاسی}}};
-		\node[smallbox, below right=1.8cm and 0.8cm of high] (branch3)
-		{{\rl{شعبه‌ی گفتمان}}\\{\rl{و مرزگذاری}}};
-		
-		% ── سطح ۴: دبیرخانه ──
-		% ← FIX: فاصله‌ی عمودی از 5cm به 4.5cm کاهش یافت
-		\node[box, below=4.5cm of high] (secretariat)
-		{{\rl{\textbf{دبیرخانه‌ی اجرایی}}}\\[2pt]
-			{\footnotesize\rl{(مدیر اجرایی + تیم پژوهش و ارتباطات)}}};
-		
-		% ── پیکان‌ها ──
-		\draw[arrow, cGold] (supervisory) -- (high)
-		node[midway, left, font=\footnotesize] {\rl{نظارت}};
-		\draw[arrow] (high) -- (branch1);
-		\draw[arrow] (high) -- (branch2);
-		\draw[arrow] (high) -- (branch3);
-		\draw[arrow] (branch1) -- (secretariat);
-		\draw[arrow] (branch2) -- (secretariat);
-		\draw[arrow] (branch3) -- (secretariat);
-		
-		% ── حاشیه — مشاوران ویژه ──
-		% ← FIX: از left=4cm به left=2.2cm تغییر یافت
-		\node[smallbox, left=2.2cm of high, draw=cGold!60, fill=cGold!5]
-		(advisors)
-		{{\rl{مشاوران ویژه}}\\[2pt]
-			{\footnotesize\rl{(موردی — حسب نیاز)}}};
-		\draw[-{Stealth}, dashed, cGold!60] (advisors) -- (high);
-		
-		% ── حاشیه — وکیل تسخیری ──
-		% ← FIX: از right=4cm به right=2.2cm تغییر یافت
-		\node[smallbox, right=2.2cm of high, draw=cAccent!60, fill=cAccent!5]
-		(amicus)
-		{{\rl{دفتر وکیل تسخیری}}\\[2pt]
-			{\footnotesize\rl{(دوست دادگاه)}}};
-		\draw[-{Stealth}, dashed, cAccent!60] (amicus) -- (high);
-		
-	\end{tikzpicture}
-	\caption{نمودار ساختار سازمانی پیشنهادی دادگاه در سایه}
-\end{figure}
-	
-	\subsection{شورای ناظران بیرونی}
-		
-			\begin{principleBox}[مشخصات]
-			\begin{itemize}[nosep]
-			\item \textbf{ترکیب:} ۵ تا ۷ نفر، اکثراً حقوق‌دانان و قضات
-			بازنشسته‌ی بین‌المللی (ترجیحاً غیرایرانی برای تضمین استقلال).
-				\item \textbf{وظایف:}
-				\begin{itemize}[nosep]
-				\item نظارت بر فرایند انتخاب اعضای هیئت عالی؛
-				\item بررسی سالانه‌ی عملکرد نهاد؛
-			\item رسیدگی به شکایات مربوط به تعارض منافع یا سوءرفتار؛
-			\item تأیید نهایی اصلاحات آیین‌نامه‌ای.
-			\end{itemize}
-		\item \textbf{دوره‌ی خدمت:} ۴ سال، حداکثر یک بار تمدید.
-	\item \textbf{حق‌الزحمه:} نمادین (برای تأکید بر استقلال).
-	\end{itemize}
-	\end{principleBox}
-	
-	\subsection{هیئت عالی داوران}
-		
-			\begin{principleBox}[مشخصات]
-			\begin{itemize}[nosep]
-				\item \textbf{ترکیب:} ۹ تا ۱۵ نفر شامل:
-				\begin{itemize}[nosep]
-				\item حداقل ۳ متخصص حقوق بین‌الملل کیفری؛
-				\item حداقل ۲ متخصص حقوق بشر؛
-				\item حداقل ۱ متخصص علوم سیاسی / روابط بین‌الملل؛
-				\item حداقل ۱ جامعه‌شناس یا روان‌شناس اجتماعی؛
-				\item حداقل ۱ نماینده‌ی جامعه‌ی مدنی داخل ایران
-			(با رعایت امنیت)؛
-			\item حداقل ۲ عضو غیرایرانی.
-			\end{itemize}
-				\item \textbf{شرایط عضویت:}
-				\begin{itemize}[nosep]
-				\item مدرک دکتری یا معادل حرفه‌ای در حوزه‌ی مرتبط؛
-				\item حداقل ۱۰ سال سابقه‌ی حرفه‌ای یا آکادمیک؛
-			\item عدم عضویت در هیچ حزب سیاسی فعال؛
-			\item تأیید شورای ناظران بیرونی.
-			\end{itemize}
-		\item \textbf{دوره‌ی خدمت:} ۳ سال، بدون تمدید فوری
-	(امکان بازگشت پس از ۲ سال وقفه).
-	\end{itemize}
-	\end{principleBox}
-	\newpage
-	\subsection{شعبات سه‌گانه‌ی تخصصی}
-		
-		\begin{longtable}{r p{4cm} p{8cm}}
+	\begin{longtable}{p{2.5cm} p{5.5cm} p{5.5cm}}
 		\toprule
-		\textbf{شعبه} & \textbf{حوزه‌ی صلاحیت} & \textbf{نمونه موضوعات} \\
+		\textbf{گزینه} & \textbf{مزایا} & \textbf{معایب} \\
 		\midrule
 		\endhead
-		\textbf{مستندسازی جرایم} & اعلام جرم، جمع‌آوری شواهد،
-		طبقه‌بندی بر اساس اساسنامه‌ی رم &
-		کشتار آبان ۹۸، شکنجه‌ی زندانیان سیاسی، اعدام‌های مواد مخدر،
-		سرکوب اقلیت‌های قومی و مذهبی \\
+		
+		\textbf{الف. دو نهاد کاملاً مستقل} & ۱. استقلال نهادی کامل. ۲. تناسب فرهنگ سازمانی. & ۱. افزایش هزینه. ۲. خطر تناقض. \\
 		\midrule
-		\textbf{داوری تصمیم‌های سیاسی} & بررسی تناسب و مشروعیت
-		اقدامات پیشنهادی جنبش &
-		تحریم‌های اقتصادی، ورزشی، فرهنگی؛ اخراج وابستگان؛
-		فراخوان اعتصاب \\
+		
+		\textbf{ب. یک نهاد با دو بازوی مستقل} & ۱. صرفه‌جویی در منابع. ۲. برند واحد. & ۱. خطر سرایت بحران. ۲. دشواری حفظ استقلال. \\
 		\midrule
-		\textbf{گفتمان و مرزگذاری} & تحلیل مسائل اختلاف‌آفرین
-		و ارائه‌ی چارچوب گفتمانی &
-		مداخله‌ی بشردوستانه، رابطه با دولت‌های خارجی، جایگاه
-	«خاکستری‌ها»، عفو مشروط \\
-	\bottomrule
+		
+		{\color{cPrimary}\textbf{ج. مدل کنفدراسیونی}} & ۱. حفظ اعتبار حقوقی و چابکی سیاسی. ۲. وضوح هویت. & ۱. نیاز به پروتکل دقیق. ۲. پیچیدگی مدیریت. \\
+		\bottomrule
 	\end{longtable}
 	
-	\subsection{دفتر وکیل تسخیری (دوست دادگاه)}
-		
-		\begin{principleBox}[یکی از مهم‌ترین نوآوری‌های طرح]
-		در هر پرونده‌ای که نام شخص حقیقی یا حقوقی مطرح شود،
-			\keyword{دفتر وکیل تسخیری} موظف است:
-			\begin{enumerate}[nosep, label=\textcolor{cPrimary}{\arabic*.}]
-			\item بهترین استدلال ممکن را \textbf{به نفع} طرف مقابل ارائه دهد؛
-		\item حقوق بنیادین طرف مقابل را یادآوری کند؛
-		\item هرگونه ضعف در شواهد دادستان را برجسته کند.
-		\end{enumerate}
-		
-		\medskip
-	وجود این دفتر مهم‌ترین تضمین عدالت فرایندی و مؤثرترین
-	سپر در برابر اتهام «دادگاه نمایشی» است.
-	\end{principleBox}
+	\section{ساختار تفصیلی مدل کنفدراسیونی}\label{sec:struct_detail}
 	
-	\section{مدیریت تکثر دیدگاهی}
+	% ── نمودار ساختار کنفدراسیونی ──
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=1.5cm and 2.5cm,
+			box/.style={
+				rectangle, rounded corners=5pt, draw=cPrimary, thick,
+				fill=cLight, text width=4cm, align=center, font=\small,
+				minimum height=1.2cm
+			},
+			coord/.style={
+				diamond, draw=cGold, thick, fill=cGold!10,
+				text width=2cm, align=center, font=\footnotesize
+			},
+			arrow/.style={-Stealth, thick, cPrimary}
+			]
+			\node[box] (tribunal) {{\rl{\textbf{۱. دادگاه در سایه}}}\\{\scriptsize\rl{(حقوقی)}}};
+			\node[box, right=of tribunal] (council) {{\rl{\textbf{۲. شورای راهبردی}}}\\{\scriptsize\rl{(سیاسی)}}};
+			\node[coord, below=1cm of $(tribunal.south)!0.5!(council.south)$] (protocol) {{\rl{پروتکل}}\\{\rl{هماهنگی}}};
+			\draw[<->, >=Stealth, thick, cGold] (tribunal) to node[midway, below, font=\tiny] {\rl{تفکیک مطلق}} (council);
+			\draw[arrow, dashed, cGold] (tribunal) -- (protocol);
+			\draw[arrow, dashed, cGold] (council) -- (protocol);
+		\end{tikzpicture}
+	\end{figure}
+
+	\subsection{پروتکل هماهنگی}
+	ارتباط میان دو نهاد از طریق ارجاع متقابل (\en{Cross-Referral}) انجام می‌شود.
 	
-	اپوزیسیون ایران طیف بسیار گسترده‌ای را شامل می‌شود:
-	سلطنت‌طلبان، جمهوری‌خواهان، فدرالیست‌ها، چپ‌ها، لیبرال‌ها،
-	ملی‌ـ‌مذهبی‌ها، و گروه‌های قومی‌ـ‌زبانی متنوع.
-	مدیریت این تکثر یکی از بزرگ‌ترین چالش‌های نهاد است.
-	
-	\subsection{اصل بنیادین: تکثر در ورودی، وحدت در فرایند}
-		
-			\begin{principleBox}[توضیح اصل]
-			\begin{itemize}[nosep]
-			\item \textbf{تکثر در ورودی:}
-			هر جریان فکری حق دارد نماینده‌ای در فرایند ارائه‌ی
-			دیدگاه داشته باشد. جلسات استماع باید باز و فراگیر باشند.
-			\item \textbf{وحدت در فرایند:}
-			اما فرایند دادرسی یکسان، معیارهای حقوقی یکسان، و
-			استانداردهای شواهد یکسان بر همه اعمال می‌شود.
-		\item \textbf{تکثر در خروجی:}
-	آراء اکثریت و اقلیت هر دو ثبت و منتشر می‌شوند.
+	\section{مدیریت تکثر دیدگاه‌ها}
+	\begin{itemize}[nosep]
+		\item \textbf{جلسات استماع عمومی:} دعوت از تمامی جریان‌ها برای ارائه‌ی لایحه.
+		\item \textbf{مکانیزم اعتراض ساختارمند:} حق اعتراض مستند تا ۳۰ روز.
 	\end{itemize}
-	\end{principleBox}
-	
-	\subsection{سازوکارهای عملی مدیریت تکثر}
-		
-		\begin{enumerate}[nosep, label=\textcolor{cPrimary}{\arabic*.}]
-		\item \textbf{جلسات استماع عمومی}
-		(\en{Public Hearings}):
-		قبل از صدور هر رأی مهم، جلسه‌ی استماع برگزار شود
-		که نمایندگان دیدگاه‌های مختلف بتوانند شفاهاً و
-		کتباً نظر دهند.
-		
-		\item \textbf{لایحه‌ی دوست دادگاه}
-		(\en{Amicus Brief}):
-		هر شخص حقیقی یا حقوقی بتواند لایحه‌ی مکتوب
-		به نهاد تقدیم کند.
-		
-		\item \textbf{کمیته‌های مشورتی قومی‌ـ‌زبانی:}
-		کمیته‌هایی از نمایندگان کُرد، بلوچ، ترک‌آذری،
-		عرب، ترکمن، لُر و سایر اقوام تشکیل شود
-		تا در موضوعات مربوط به حقوق اقلیت‌ها مشاوره دهند.
-		
-		\item \textbf{نشست‌های مشورتی نسلی:}
-		ترکیب هیئت باید شامل نمایندگان نسل‌های مختلف باشد —
-		به‌ویژه نسل «ژینا» که بار اصلی جنبش را بر دوش دارد.
-		
-		\item \textbf{مکانیزم اعتراض ساختارمند:}
-		هر رأی صادره تا ۳۰ روز پس از انتشار قابل اعتراض
-	مستند باشد. هیئت موظف است اعتراضات مستدل را بررسی
-	و در صورت لزوم رأی را اصلاح کند.
-	\end{enumerate}
-	
-	\subsection{مسئله‌ی زبان}
-		
-			\begin{noteBox}[سیاست زبانی پیشنهادی]
-			\begin{itemize}[nosep]
-			\item \textbf{زبان رسمی فرایند:} فارسی و انگلیسی.
-			\item \textbf{حق ارائه‌ی لایحه به زبان مادری:}
-			هر شخص بتواند لایحه‌ی خود را به هر زبانی
-			(کُردی، ترکی، عربی، بلوچی و …) ارائه دهد؛
-			ترجمه‌ی رسمی بر عهده‌ی دبیرخانه خواهد بود.
-			\item \textbf{آراء نهایی:}
-		به فارسی و انگلیسی منتشر و در صورت
-	ارتباط با اقلیتی خاص، به زبان آن اقلیت نیز ترجمه شوند.
-	\end{itemize}
-	\end{noteBox}
-	
-	\section{جمع‌بندی فصل چهارم}
-		
-		\begin{principleBox}[خلاصه‌ی فصل ۴]
-			سازماندهی نهاد باید بر سه اصل استوار باشد:
-			\begin{enumerate}[nosep, label=\textcolor{cPrimary}{\arabic*.}]
-			\item \textbf{لایه‌بندی:}
-			جداسازی نظارت (شورای ناظران)، داوری (هیئت عالی)،
-			و اجرا (دبیرخانه) برای جلوگیری از تمرکز قدرت.
-			\item \textbf{تکثرگرایی ساختاری:}
-			تنوع تخصصی، قومی، جنسیتی، نسلی و ملیتی در تمام سطوح.
-			\item \textbf{شفافیت بی‌قیدوشرط:}
-		تمام فرایندها، منابع مالی، و آراء به‌صورت عمومی
-		در دسترس باشند.
-		\end{enumerate}
-		
-	وکیل تسخیری (دوست دادگاه) مهم‌ترین نوآوری ساختاری
-	طرح است و تضمین‌کننده‌ی عدالت فرایندی.
-	\end{principleBox}
-	
 	\clearpage
 	
 	
@@ -2902,6 +2703,11 @@
 	موضوعی گسترده‌ای داشته باشد.
 	\end{enumerate}
 	
+	\section{نمونه‌ی ۸: شیلی — کمیسیون حقیقت و آشتی}
+	شیلی نشان داد که مستندسازی حقیقت راه را برای اصلاحات عمیق قانونی هموار می‌کند.
+	
+	\section{نمونه‌ی ۹: تونس — هیئت حقیقت و کرامت}
+	تونس الگوی موفقی در زمینه‌ی «عدالت انتقالی جامع» شامل فساد مالی ارائه داد.
 	
 	\section{خلاصه‌ی تطبیقی نمونه‌ها}
 	
@@ -8706,6 +8512,11 @@ font=\small, align=right}]
 \item ظرفیت عملیاتی دادگاه در هر مرحله
 \end{itemize}
 \end{principleBox}
+\clearpage
+\chapter{پیوست ۱۲: مجلس مَهستان (ساختار گذار)}\label{app:mahestan}
+این پیوست به تبیین ساختاری می‌پردازد که می‌تواند در «دوران خاکستری» به‌عنوان لنگر ثبات عمل کند.
+\section{فازبندی انتقال نهادی}
+فرایند انتقال با محوریت مجلس مهستان در هفت فاز اصلی (فاز‌های ۰ تا ۶) طراحی شده است.
 
 \begin{center}
 \rule{0.6\textwidth}{0.5pt}
